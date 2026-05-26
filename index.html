@@ -1,0 +1,975 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Peaberry Coffee House | Artisan Coffee &amp; Breakfast</title>
+    <!-- Google Fonts & simple icon library (Font Awesome CDN for cart icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #faf3e0;  /* warm cream background */
+            color: #3e2a21;
+        }
+
+        /* coffee-themed color palette */
+        :root {
+            --espresso: #3b2a21;
+            --latte: #c7a47b;
+            --cream: #fef7e8;
+            --caramel: #d9a066;
+            --cinnamon: #b87c4f;
+            --mocha: #6f4e37;
+            --golden: #e7b874;
+        }
+
+        /* header / nav */
+        .header {
+            background: linear-gradient(135deg, #2f221b 0%, #4a3327 100%);
+            color: #fbead5;
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .cart-icon {
+            background: #5d3a2c;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            border: 1px solid #b98f6e;
+        }
+
+        .cart-icon:hover {
+            background: #7a543f;
+            transform: scale(1.02);
+        }
+
+        .cart-icon i {
+            font-size: 1.4rem;
+        }
+
+        #cart-count {
+            background: #e6b17e;
+            color: #2c1b12;
+            border-radius: 50px;
+            padding: 0 8px;
+            font-weight: bold;
+        }
+
+        /* hero section with image background */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.4)), url('https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            background-size: cover;
+            background-position: center 35%;
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-bottom: 4px solid #dbbc8c;
+        }
+
+        .hero-text {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            padding: 2rem;
+            border-radius: 36px;
+        }
+
+        .hero-text h2 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .rating {
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .stars {
+            color: #FFD966;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        /* info cards row */
+        .info-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem 1.5rem;
+            flex: 1;
+            min-width: 180px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+            border-left: 8px solid var(--caramel);
+            transition: 0.2s;
+        }
+
+        .card i {
+            font-size: 1.8rem;
+            color: #aa7a4b;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: var(--espresso);
+        }
+
+        /* MENU + CART LAYOUT */
+        .menu-cart-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .menu-cart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* menu styling */
+        .menu-section {
+            background: #fffaf3;
+            border-radius: 36px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+        }
+
+        .menu-category {
+            margin-bottom: 2.2rem;
+        }
+
+        .menu-category h2 {
+            border-left: 6px solid #c2854b;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #4c3524;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 70px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border: 1px solid #eedbcb;
+            transition: all 0.2s;
+        }
+
+        .menu-item:hover {
+            background: #fff7ef;
+            border-color: #dbaa78;
+        }
+
+        .item-info {
+            flex: 3;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .item-desc {
+            font-size: 0.75rem;
+            color: #8b694e;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #956b41;
+            font-size: 1.2rem;
+            min-width: 70px;
+            text-align: right;
+        }
+
+        .add-btn {
+            background: #a5724b;
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: 12px;
+            font-size: 0.9rem;
+        }
+
+        .add-btn:hover {
+            background: #7b5439;
+            transform: scale(0.97);
+        }
+
+        /* shopping cart sidebar */
+        .cart-sidebar {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            border: 1px solid #eedbcb;
+        }
+
+        .cart-sidebar h3 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid #ebcba0;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #f0e1d2;
+            font-size: 0.9rem;
+        }
+
+        .cart-item-details {
+            flex: 2;
+        }
+
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            background: #f0dfcf;
+            border: none;
+            width: 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #c07248;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-top: 2px dashed #e2c7ae;
+            padding-top: 1rem;
+            text-align: right;
+        }
+
+        .checkout-btn {
+            background: #2f221b;
+            color: #ffe1bc;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: #5a3a2b;
+            color: white;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 1rem;
+            color: #a2876e;
+        }
+
+        /* modal for checkout */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: #fff9ef;
+            max-width: 450px;
+            width: 90%;
+            padding: 2rem;
+            border-radius: 48px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+        }
+
+        .modal-content h2 {
+            color: #4f3422;
+        }
+
+        .close-modal {
+            background: #b2875b;
+            border: none;
+            padding: 10px 24px;
+            margin-top: 1rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* gallery section */
+        .gallery {
+            margin: 3rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .gallery img {
+            width: 100%;
+            max-width: 260px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: #2f221b;
+            color: #ddc7b2;
+            text-align: center;
+            padding: 1.8rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+        button {
+            cursor: pointer;
+        }
+        .badge {
+            background: #f2e0cf;
+            border-radius: 40px;
+            padding: 0 6px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-container">
+        <div class="logo">
+            <h1><i class="fas fa-mug-hot"></i> PEABERRY COFFEE HOUSE</h1>
+            <p>artisan roasts · open till midnight</p>
+        </div>
+        <div class="cart-icon" id="cartIconBtn" style="">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+            <span id="cart-count">0</span>
+        </div>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="hero-text">
+        <h2>BREWED TO PERFECTION</h2>
+        <div class="rating">
+            <span class="stars">★★★★★</span> 4.8 ★ (90+ reviews)
+        </div>
+        <p><i class="fas fa-coffee"></i> Breakfast, artisan lattes, late-night study hub</p>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Info cards with real location & hours -->
+    <div class="info-cards">
+        <div class="card"><i class="fas fa-map-marker-alt"></i><h3>📍 1804 N Placentia Ave unit B, Placentia, CA 92870</h3><p>V4VH+W6 California</p></div>
+        <div class="card"><i class="fas fa-clock"></i><h3>⏰ Open today 7 AM – 12 AM (Midnight)</h3><p>Dine-in · Takeout · Delivery</p></div>
+        <div class="card"><i class="fas fa-phone-alt"></i><h3>📞 (657) 373-6799</h3><p>Order online &amp; pickup</p></div>
+        <div class="card"><i class="fas fa-wifi"></i><h3>☕ Cozy workspace · free outlets</h3><p>Spacious &amp; clean, great for studying</p></div>
+    </div>
+
+    <!-- Menu + Shopping Cart System -->
+    <div class="menu-cart-grid">
+        <!-- Full menu section -->
+        <div class="menu-section">
+            <!-- HOT DRINKS -->
+            <div class="menu-category">
+                <h2><i class="fas fa-fire"></i> HOT DRINKS</h2>
+                <div class="menu-items" id="hot-drinks-menu">
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Drip or No Drip</div>
+                        <div class="item-desc">Classic house brew</div>
+                    </div>
+                    <div class="item-price">$1.99</div>
+                    <button class="add-btn" data-id="1" style="background-color: rgb(165, 114, 75);"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Can Be Wet</div>
+                        <div class="item-desc">Wet cappuccino style</div>
+                    </div>
+                    <div class="item-price">$2.75</div>
+                    <button class="add-btn" data-id="2" style="background-color: rgb(165, 114, 75);"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Dry Drink</div>
+                        <div class="item-desc">Foamy &amp; bold</div>
+                    </div>
+                    <div class="item-price">$3.50</div>
+                    <button class="add-btn" data-id="3" style="background-color: rgb(165, 114, 75);"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Coffee</div>
+                        <div class="item-desc">Fresh roasted</div>
+                    </div>
+                    <div class="item-price">$4.50</div>
+                    <button class="add-btn" data-id="4" style="background-color: rgb(165, 114, 75);"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Caramel Macchiato</div>
+                        <div class="item-desc">Smooth caramel</div>
+                    </div>
+                    <div class="item-price">$5.25</div>
+                    <button class="add-btn" data-id="5"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Brown Sugar Coffee</div>
+                        <div class="item-desc">Sweet &amp; rich</div>
+                    </div>
+                    <div class="item-price">$6.25</div>
+                    <button class="add-btn" data-id="6"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Plain</div>
+                        <div class="item-desc">Pure espresso</div>
+                    </div>
+                    <div class="item-price">$6.75</div>
+                    <button class="add-btn" data-id="7"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Cappuccino</div>
+                        <div class="item-desc">Velvety foam</div>
+                    </div>
+                    <div class="item-price">$7.25</div>
+                    <button class="add-btn" data-id="8"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Caffe Noodle</div>
+                        <div class="item-desc">Unique twist</div>
+                    </div>
+                    <div class="item-price">$8.50</div>
+                    <button class="add-btn" data-id="9"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Caffe Latte</div>
+                        <div class="item-desc">Silky milk &amp; espresso</div>
+                    </div>
+                    <div class="item-price">$9.75</div>
+                    <button class="add-btn" data-id="10"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Mocha</div>
+                        <div class="item-desc">Chocolate bliss</div>
+                    </div>
+                    <div class="item-price">$10.25</div>
+                    <button class="add-btn" data-id="11"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Tea Latte</div>
+                        <div class="item-desc">Earl grey or matcha</div>
+                    </div>
+                    <div class="item-price">$11.25</div>
+                    <button class="add-btn" data-id="12"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Brown Sugar Latte</div>
+                        <div class="item-desc">Caramelized brown sugar</div>
+                    </div>
+                    <div class="item-price">$12.25</div>
+                    <button class="add-btn" data-id="13"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Moca-White Mocina</div>
+                        <div class="item-desc">White chocolate fusion</div>
+                    </div>
+                    <div class="item-price">$13.25</div>
+                    <button class="add-btn" data-id="14"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Cold Icecream Latte</div>
+                        <div class="item-desc">Iced with ice cream</div>
+                    </div>
+                    <div class="item-price">$14.25</div>
+                    <button class="add-btn" data-id="15"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Vanilla Latte</div>
+                        <div class="item-desc">Classic vanilla</div>
+                    </div>
+                    <div class="item-price">$15.25</div>
+                    <button class="add-btn" data-id="16"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Iced Coffee Latte</div>
+                        <div class="item-desc">Chilled &amp; refreshing</div>
+                    </div>
+                    <div class="item-price">$5.75</div>
+                    <button class="add-btn" data-id="24"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            </div>
+            </div>
+            <!-- NON-COFFEE & FOOD -->
+            <div class="menu-category">
+                <h2><i class="fas fa-bread-slice"></i> BREAKFAST &amp; NON-COFFEE</h2>
+                <div class="menu-items" id="food-menu">
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Breakfast Sandwich</div>
+                        <div class="item-desc">Fluffy eggs, cheese, bacon or sausage on brioche</div>
+                    </div>
+                    <div class="item-price">$6.99</div>
+                    <button class="add-btn" data-id="17"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Jalapeño Bagel + Cream Cheese</div>
+                        <div class="item-desc">Spicy jalapeño, creamy &amp; delicious</div>
+                    </div>
+                    <div class="item-price">$4.75</div>
+                    <button class="add-btn" data-id="18"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Avocado Toast</div>
+                        <div class="item-desc">Multigrain, lemon, chili flakes</div>
+                    </div>
+                    <div class="item-price">$5.50</div>
+                    <button class="add-btn" data-id="19"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Blueberry Matcha (Iced/Hot)</div>
+                        <div class="item-desc">Berry infused matcha latte</div>
+                    </div>
+                    <div class="item-price">$6.50</div>
+                    <button class="add-btn" data-id="20"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Matcha Latte</div>
+                        <div class="item-desc">Ceremonial grade</div>
+                    </div>
+                    <div class="item-price">$5.95</div>
+                    <button class="add-btn" data-id="21"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            </div>
+            </div>
+            <div class="menu-category">
+                <h2><i class="fas fa-cake"></i> SWEETS &amp; MORE</h2>
+                <div class="menu-items" id="sweets-menu">
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Tiramisu</div>
+                        <div class="item-desc">Classic italian dessert</div>
+                    </div>
+                    <div class="item-price">$5.25</div>
+                    <button class="add-btn" data-id="22"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">Lemon Poppyseed Pound Cake</div>
+                        <div class="item-desc">Zesty &amp; moist</div>
+                    </div>
+                    <div class="item-price">$4.50</div>
+                    <button class="add-btn" data-id="23"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <!-- Cart sidebar -->
+        <div class="cart-sidebar">
+            <h3><i class="fas fa-bag-shopping"></i> Your Mug</h3>
+            <div id="cart-items-list" class="cart-items"><div class="empty-cart">✨ Your cart is empty. Add some Peaberry magic!</div></div>
+            <div id="cart-total" class="cart-total">$0.00</div>
+            <button id="checkoutModalBtn" class="checkout-btn"><i class="fas fa-credit-card"></i> CHECKOUT</button>
+            <p style="font-size: 12px; margin-top: 10px; text-align:center;">✔ fresh ingredients &amp; locally roasted</p>
+        </div>
+    </div>
+
+    <!-- Image gallery (real coffee shop vibe) -->
+    <div class="gallery">
+        <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Coffee pour">
+        <img src="https://images.pexels.com/photos/2253643/pexels-photo-2253643.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Latte art">
+        <img src="https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Breakfast sandwich">
+        
+    </div>
+</div>
+
+<footer>
+    <p><i class="fas fa-heart" style="color:#ddb185;"></i> Peaberry Coffee House – open late, community driven.  Authentic flavors &amp; free WiFi</p>
+    <p>⭐ "Best coffee, friendliest staff" – ⭐ "Perfect study spot"</p>
+</footer>
+
+<!-- Checkout modal -->
+<div id="checkoutModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <i class="fas fa-check-circle" style="font-size: 3rem; color: #b47c48;"></i>
+        <h2>☕ Order Confirmed!</h2>
+        <p id="modalMessage">✅ You’ve ordered 4 delicious item(s). Total $12.74.<br>📍 Pickup at 1804 N Placentia Ave. Thank you! ☕</p>
+        <button class="close-modal" id="closeModalBtn">Continue Browsing</button>
+    </div>
+</div>
+
+<script>
+    // ---------- FULL MENU DATABASE (based on description + hot drinks + breakfast) ----------
+    const menuDatabase = [
+        // HOT DRINKS (from given list)
+        { id: 1, name: "Drip or No Drip", price: 1.99, category: "hot", desc: "Classic house brew" },
+        { id: 2, name: "Can Be Wet", price: 2.75, category: "hot", desc: "Wet cappuccino style" },
+        { id: 3, name: "Dry Drink", price: 3.50, category: "hot", desc: "Foamy & bold" },
+        { id: 4, name: "Coffee", price: 4.50, category: "hot", desc: "Fresh roasted" },
+        { id: 5, name: "Caramel Macchiato", price: 5.25, category: "hot", desc: "Smooth caramel" },
+        { id: 6, name: "Brown Sugar Coffee", price: 6.25, category: "hot", desc: "Sweet & rich" },
+        { id: 7, name: "Plain", price: 6.75, category: "hot", desc: "Pure espresso" },
+        { id: 8, name: "Cappuccino", price: 7.25, category: "hot", desc: "Velvety foam" },
+        { id: 9, name: "Caffe Noodle", price: 8.50, category: "hot", desc: "Unique twist" },
+        { id: 10, name: "Caffe Latte", price: 9.75, category: "hot", desc: "Silky milk & espresso" },
+        { id: 11, name: "Mocha", price: 10.25, category: "hot", desc: "Chocolate bliss" },
+        { id: 12, name: "Tea Latte", price: 11.25, category: "hot", desc: "Earl grey or matcha" },
+        { id: 13, name: "Brown Sugar Latte", price: 12.25, category: "hot", desc: "Caramelized brown sugar" },
+        { id: 14, name: "Moca-White Mocina", price: 13.25, category: "hot", desc: "White chocolate fusion" },
+        { id: 15, name: "Cold Icecream Latte", price: 14.25, category: "iced", desc: "Iced with ice cream" },
+        { id: 16, name: "Vanilla Latte", price: 15.25, category: "hot", desc: "Classic vanilla" },
+        // FOOD & BREAKFAST (from text: breakfast sandwich, bagel, etc.)
+        { id: 17, name: "Breakfast Sandwich", price: 6.99, category: "food", desc: "Fluffy eggs, cheese, bacon or sausage on brioche" },
+        { id: 18, name: "Jalapeño Bagel + Cream Cheese", price: 4.75, category: "food", desc: "Spicy jalapeño, creamy & delicious" },
+        { id: 19, name: "Avocado Toast", price: 5.50, category: "food", desc: "Multigrain, lemon, chili flakes" },
+        { id: 20, name: "Blueberry Matcha (Iced/Hot)", price: 6.50, category: "non-coffee", desc: "Berry infused matcha latte" },
+        { id: 21, name: "Matcha Latte", price: 5.95, category: "non-coffee", desc: "Ceremonial grade" },
+        { id: 22, name: "Tiramisu", price: 5.25, category: "sweet", desc: "Classic italian dessert" },
+        { id: 23, name: "Lemon Poppyseed Pound Cake", price: 4.50, category: "sweet", desc: "Zesty & moist" },
+        { id: 24, name: "Iced Coffee Latte", price: 5.75, category: "iced", desc: "Chilled & refreshing" }
+    ];
+
+    // cart state
+    let cart = [];  // each item: { id, name, price, quantity }
+
+    // Helper functions
+    function saveCart() {
+        localStorage.setItem('peaberryCart', JSON.stringify(cart));
+        updateCartUI();
+        updateCartCount();
+    }
+
+    function loadCart() {
+        const saved = localStorage.getItem('peaberryCart');
+        if (saved) {
+            try {
+                cart = JSON.parse(saved);
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+        }
+        updateCartUI();
+        updateCartCount();
+    }
+
+    function updateCartCount() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cart-count').innerText = totalItems;
+    }
+
+    function updateCartUI() {
+        const cartContainer = document.getElementById('cart-items-list');
+        const totalSpan = document.getElementById('cart-total');
+        if (!cartContainer) return;
+        
+        if (cart.length === 0) {
+            cartContainer.innerHTML = '<div class="empty-cart">✨ Your cart is empty. Add some Peaberry magic!</div>';
+            totalSpan.innerText = '$0.00';
+            return;
+        }
+        
+        let html = '';
+        let total = 0;
+        cart.forEach((item, idx) => {
+            const menuItem = menuDatabase.find(m => m.id === item.id);
+            const itemName = menuItem ? menuItem.name : item.name;
+            const itemPrice = menuItem ? menuItem.price : item.price;
+            const subtotal = itemPrice * item.quantity;
+            total += subtotal;
+            html += `
+                <div class="cart-item">
+                    <div class="cart-item-details">
+                        <strong>${itemName}</strong><br>
+                        <small>$${itemPrice.toFixed(2)}</small>
+                    </div>
+                    <div class="cart-item-qty">
+                        <button class="qty-btn" data-id="${item.id}" data-delta="-1">−</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button>
+                        <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                </div>
+            `;
+        });
+        cartContainer.innerHTML = html;
+        totalSpan.innerText = `$${total.toFixed(2)}`;
+        
+        // attach event listeners to +/- and remove buttons
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                const delta = parseInt(btn.dataset.delta);
+                updateQuantity(id, delta);
+            });
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                removeItemCompletely(id);
+            });
+        });
+    }
+
+    function updateQuantity(productId, delta) {
+        const index = cart.findIndex(i => i.id === productId);
+        if (index !== -1) {
+            const newQty = cart[index].quantity + delta;
+            if (newQty <= 0) {
+                cart.splice(index, 1);
+            } else {
+                cart[index].quantity = newQty;
+            }
+            saveCart();
+        }
+    }
+    
+    function removeItemCompletely(productId) {
+        cart = cart.filter(i => i.id !== productId);
+        saveCart();
+    }
+
+    function addToCart(productId) {
+        const existing = cart.find(item => item.id === productId);
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({ id: productId, quantity: 1 });
+        }
+        saveCart();
+        // small feedback: subtle cart animation
+        const cartIconBtn = document.getElementById('cartIconBtn');
+        cartIconBtn.style.transform = 'scale(1.05)';
+        setTimeout(() => { cartIconBtn.style.transform = ''; }, 200);
+    }
+
+    // Render menu dinamically
+    function renderMenus() {
+        const hotContainer = document.getElementById('hot-drinks-menu');
+        const foodContainer = document.getElementById('food-menu');
+        const sweetsContainer = document.getElementById('sweets-menu');
+        
+        const hotDrinks = menuDatabase.filter(item => item.category === 'hot' || item.category === 'iced');
+        const breakfastFood = menuDatabase.filter(item => item.category === 'food' || item.category === 'non-coffee');
+        const sweets = menuDatabase.filter(item => item.category === 'sweet');
+        
+        function buildItemHTML(item) {
+            return `
+                <div class="menu-item">
+                    <div class="item-info">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-desc">${item.desc}</div>
+                    </div>
+                    <div class="item-price">$${item.price.toFixed(2)}</div>
+                    <button class="add-btn" data-id="${item.id}"><i class="fas fa-plus-circle"></i> Add</button>
+                </div>
+            `;
+        }
+        
+        hotContainer.innerHTML = hotDrinks.map(buildItemHTML).join('');
+        foodContainer.innerHTML = breakfastFood.map(buildItemHTML).join('');
+        sweetsContainer.innerHTML = sweets.map(buildItemHTML).join('');
+        
+        // attach event listeners
+        document.querySelectorAll('.add-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                addToCart(id);
+                // visual feedback
+                btn.style.backgroundColor = '#c28a5a';
+                setTimeout(() => { btn.style.backgroundColor = '#a5724b'; }, 150);
+            });
+        });
+    }
+    
+    // modal logic
+    const modal = document.getElementById('checkoutModal');
+    const checkoutBtn = document.getElementById('checkoutModalBtn');
+    const closeModal = document.getElementById('closeModalBtn');
+    
+    checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+            alert("☕ Oops! Your cart is empty. Add some delicious coffee or breakfast sandwich first.");
+            return;
+        }
+        // show order summary in modal
+        const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0);
+        const totalPrice = cart.reduce((sum, i) => {
+            const itemData = menuDatabase.find(m => m.id === i.id);
+            return sum + (itemData ? itemData.price * i.quantity : 0);
+        }, 0).toFixed(2);
+        document.getElementById('modalMessage').innerHTML = `✅ You’ve ordered ${totalItems} delicious item(s). Total $${totalPrice}.<br>📍 Pickup at 1804 N Placentia Ave. Thank you! ☕`;
+        modal.style.display = 'flex';
+    });
+    
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+        // After checkout we clear the cart
+        if (cart.length > 0) {
+            cart = [];
+            saveCart();
+            alert("🎉 Order placed! Enjoy your Peaberry experience. Cart cleared.");
+        }
+    });
+    
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+    
+    // Cart icon scroll into view (optional side)
+    document.getElementById('cartIconBtn').addEventListener('click', () => {
+        document.querySelector('.cart-sidebar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    
+    // Init
+    renderMenus();
+    loadCart();
+</script>
+
+</body></html>
